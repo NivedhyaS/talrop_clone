@@ -1,0 +1,59 @@
+/* src/components/SplashLoader.css */
+
+/* Fullscreen white background */
+.splash {
+  position: fixed;
+  inset: 0;
+  background: #ffffff; /* White screen */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Above everything */
+}
+
+/* Circle container with two-tone green gradient */
+.splash-circle {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  /* Two halves: bottom light green, top dark green */
+  background: linear-gradient(
+    to top,
+    #7ed957 0%,    /* light green bottom */
+    #7ed957 50%,
+    #1f9d4c 50%,   /* dark green top */
+    #1f9d4c 100%
+  );
+}
+
+/* Reveal cover that animates upward to "fill" from bottom to top */
+.splash-reveal {
+  position: absolute;
+  inset: 0;
+  background: #ffffff; /* same as splash background to act as a cover */
+  animation: revealUp 2s ease-out forwards; /* 2 seconds fill animation */
+}
+
+@keyframes revealUp {
+  from {
+    transform: translateY(0%);    /* fully covered */
+  }
+  to {
+    transform: translateY(-100%); /* fully revealed */
+  }
+}
+
+/* Centered logo, no rotation */
+.splash-logo {
+  position: absolute;
+  width: 60%;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* perfectly centered */
+  user-select: none;
+  pointer-events: none;
+}
